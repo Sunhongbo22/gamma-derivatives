@@ -1,0 +1,990 @@
+% Compile with pdfLaTeX twice. All references are included below.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.17in,letterpaper,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{inklink}{RGB}{12,64,102}
+\usepackage[colorlinks=true,allcolors=inklink,bookmarksnumbered=true,
+  pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Algebraic relations among derivatives of the gamma function at integers and half-integers},
+  pdfauthor={Hongbo Sun},
+  pdfkeywords={gamma function, Euler's constant, algebraic independence, odd zeta values}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.25em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\overline{\Q}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\MZ}{\mathcal M}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\Zh}{\textup{(Z)}}
+\newcommand{\Zp}{\textup{(Z$_2$)}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\gder}[2]{\Gamma^{(#1)}(#2)}
+\newcommand{\arxivref}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\oairef}[2]{\href{https://github.com/openai/math/blob/main/preprints/#1-December-11-2026/paper.pdf}{\emph{#2}}}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\Rel}{Rel}
+\DeclareMathOperator{\den}{den}
+\DeclareMathOperator{\lcm}{lcm}
+
+\title[Algebraic relations among gamma derivatives]{Algebraic relations among derivatives of the gamma function at integers and half-integers}
+\author{Hongbo Sun}
+\address{University of Chinese Academy of Sciences, Beijing, China}
+\renewcommand{\urladdrname}{\textit{ORCID iD}}
+\urladdr{\url{https://orcid.org/0009-0009-8588-2957}}
+\date{December 13, 2026}
+\subjclass[2020]{Primary 11J85. Secondary 11M32, 33B15, 11B68}
+\keywords{Gamma function, Euler's constant, algebraic independence, odd zeta values, harmonic numbers}
+
+\begin{document}
+\begin{abstract}
+Assume that $\pi,\zeta(3),\zeta(5),\ldots$ are algebraically independent.
+We prove that at most one pair of integers $m\ge1$, $n\ge2$ gives
+an algebraic $\Gamma^{(n)}(m)$.
+If $\log 2$ is also algebraically independent of this family, the same
+bound holds after adjoining the pairs $(q,n)$ with
+$q=1/2,3/2,\ldots$ and $n\ge1$. We bound the dimension
+of the space of linear relations among two derivative sequences by one. We also give an unconditional field identity. Select one order from
+each of the first $d$ pairs $(3,4),(5,6),\ldots$ and evaluate each
+derivative at any nonpole in $\frac12\mathbb Z$. The selected values
+together with three fixed derivatives have
+transcendence degree at least $d+2$ under the joint hypothesis. For Euler--Maclaurin approximations, we determine the
+size of the denominator factor coprime to the summation index and
+obtain the sharp logarithmic error ratio $1+\log(2\pi)$ for this factor.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Euler's constant $\gamma$ enters every positive-order Taylor coefficient
+of the gamma function at $1$. Already the first three derivatives give
+\[
+ -\Gamma'(1)=\gamma,\qquad
+ \Gamma''(1)=\gamma^2+\frac{\pi^2}{6},\qquad
+ -\Gamma'''(1)=\gamma^3+\frac{\pi^2}{2}\gamma+2\zeta(3).
+\]
+Since $\pi$ is transcendental, $\Gamma'(1)$ and $\Gamma''(1)$ cannot
+both be algebraic. We ask how many algebraic values can occur when both
+the order of differentiation and the evaluation point vary. Our bounds
+do not require a hypothesis on $\gamma$.
+
+Put $k=\A$, $s=\sqrt{\pi}>0$ and
+\[
+ \HH=\half+\Z,\qquad \HH_+=\HH\cap(0,\infty),\qquad
+ \DD=\Z_{\ge1}\cup\HH .
+\]
+Thus $\DD$ consists of the nonpoles in $\frac12\Z$. We use two explicit
+hypotheses. In each, algebraic independence means independence of every
+finite subfamily over $k$.
+\begin{align}
+ &\pi,\ \zeta(3),\ \zeta(5),\ \ldots
+       \quad\text{are algebraically independent.}\tag{Z}\label{eq:z}\\
+ &\pi,\ \log 2,\ \zeta(3),\ \zeta(5),\ \ldots
+       \quad\text{are algebraically independent.}\tag{Z$_2$}\label{eq:zp}
+\end{align}
+We call $(q,n)\in\DD\times\Z_{\ge1}$ exceptional if $\gder{n}{q}\in k$.
+A count of pairs distinguishes different occurrences of the same value.
+
+\begin{theorem}\label{thm:global}
+Let
+\[
+ \mathcal I=\Z_{\ge1}\times\Z_{\ge2},\qquad
+ \mathcal J=\HH_+\times\Z_{\ge1}.
+\]
+Under \Zh, each of $\mathcal I$ and $\mathcal J$ contains at most one
+exceptional pair. Under \Zp, their union contains at most one.
+In the latter case, if $\gamma$ is algebraic, there are no exceptions in
+the union.
+\end{theorem}
+
+At positive integers the first derivatives satisfy
+\begin{equation}\label{eq:first}
+ \Gamma'(m)=(m-1)!\,(H_{m-1}-\gamma),\qquad
+ H_v=\sum_{j=1}^v\frac1j,\quad H_0=0.
+\end{equation}
+They are therefore all algebraic or all transcendental.
+On $\HH$ there is a different duplication at order one, since reflection
+about $1/2$ preserves the logarithmic derivative there.
+Corollary~\ref{cor:classification} treats both phenomena.
+
+For an indexed family $B=(b_i)_{i\in I}$ let $\Rel_k(B)$ be the kernel of
+$k^{(I)}\to\C$, $(c_i)\mapsto\sum_i c_i b_i$, where the parentheses
+indicate finite support. Define
+\[
+ \Bcal_a=(1,s,(\gder{n}{a})_{n\ge1}) \quad (a=1,\half),\qquad
+ \Bcal=(1,s,(\gder{n}{1})_{n\ge1},(\gder{n}{1/2})_{n\ge1}).
+\]
+
+\begin{theorem}\label{thm:linear}
+Under \Zh, $\dim_k\Rel_k(\Bcal_a)\le1$ for $a=1,\half$.
+Under \Zp, \mbox{$\dim_k\Rel_k(\Bcal)\le1$}.
+\end{theorem}
+
+The one-point argument eliminates the largest odd zeta value between
+two putative relations. The adjacent orders $r,r+1$ require a separate
+calculation because they introduce the same $\zeta(r)$. To combine the
+two points, we use the factor $s$ in the values at $1/2$ to constrain
+the leading terms of two equations on a common algebraic curve.
+Theorem~\ref{thm:global} then follows by comparing the first coefficients
+in the translation formula for $\Gamma$.
+
+There is also a field-theoretic result. Write
+$\OO_d=\{2j+1:1\le j\le d\}$ for $d\ge0$. Choose any $q_r\in\DD$ and
+$n_r\in\{r,r+1\}$ for each $r\in\OO_d$. Let
+\begin{equation}\label{eq:family}
+ \Tcal_d=\bigl(\Gamma'(1),\Gamma''(1),\Gamma'(1/2),
+                   (\gder{n_r}{q_r})_{r\in\OO_d}\bigr).
+\end{equation}
+
+\begin{theorem}\label{thm:field}
+For every such choice one has unconditionally
+\begin{equation}\label{eq:field}
+ k(\Tcal_d,s)=k\bigl(s,\gamma,\log2,(\zeta(r))_{r\in\OO_d}\bigr).
+\end{equation}
+Under \Zp, the transcendence degree of $k(\Tcal_d)$ over $k$ is $d+2$
+or $d+3$. It is $d+2$ exactly when $\gamma$ is algebraic over
+$k(\pi,\log2,(\zeta(r))_{r\in\OO_d})$. In particular, if one entry of
+$\Tcal_d$ is algebraic, the remaining entries are algebraically independent.
+\end{theorem}
+
+\subsection*{Previous results}
+Powers proved that infinitely many derivatives at $1$ are transcendental
+\cite[Theorem~1]{P1} and extended this conclusion to each fixed point
+of $\DD$ \cite[Theorem~1]{P2}. For fixed $n\ge2$, he proved that at most
+$n-1$ positive integers $m$ give algebraic $\gder{n}{m}$.
+He also obtained a bound of $n$ on each of the two one-sided
+half-integer progressions starting at $1/2$ for $n\ge1$
+\cite[Theorems~1 and~2]{P3}. These results are unconditional.
+Theorem~\ref{thm:global} makes the bound uniform over all orders
+and counts the exceptions jointly, at the cost of the indicated
+independence assumptions.
+
+Fischler and Rivoal \cite[Conjecture~1 and Theorem~2]{FR} showed that
+the conjectural intersection identity $\mathbf E\cap\mathbf D=k$ for
+their rings of arithmetic Gevrey values implies transcendence of every
+positive-order derivative at every positive rational argument.
+That conjecture also implies transcendence of $\gamma$.
+Our hypotheses involve only ordinary zeta values and, for the joint
+results, $\log2$. We do not deduce the arithmetic nature of $\gamma$.
+
+\subsection*{Period inputs}
+Hypothesis \Zh\ is the assertion of \cite[Theorem~1.1]{Odd}.
+Section~\ref{sec:periods} derives \Zp\ by adjoining Kummer periods to
+multiple zeta values, conditional on specified results of \cite{Odd,Mono,Sch}.
+The proofs in Sections~\ref{sec:coeff}--\ref{sec:field} can be read
+independently of those manuscripts. Section~\ref{sec:euler} treats
+exponential integrals with common term $\gamma$.
+Appendix~\ref{sec:den} gives unconditional estimates for rational
+corrections to the limit defining $\gamma$.
+
+\section{Taylor coefficients and translations}\label{sec:coeff}
+
+For $a\in\{1,\half\}$ set
+\[
+ x_1=\gamma,\qquad x_{1/2}=\gamma+2\log2,\qquad
+ c_{1,j}=1,\qquad c_{1/2,j}=2^j-1 .
+\]
+Define the monic polynomials $P_{a,n}$ by
+\begin{equation}\label{eq:generating}
+ \sum_{n\ge0}P_{a,n}(X)\frac{t^n}{n!}
+   =\exp\left(Xt+\sum_{j\ge2}c_{a,j}\zeta(j)\frac{t^j}{j}\right).
+\end{equation}
+The expansion of $\log\Gamma(1-t)$ and the duplication identity
+$\Gamma(1/2-t)/s=2^{2t}\Gamma(1-2t)/\Gamma(1-t)$ give
+\begin{equation}\label{eq:normalized}
+ \frac{(-1)^n\gder{n}{a}}{\Gamma(a)}=P_{a,n}(x_a).
+\end{equation}
+We use the classical formulas in \cite[5.5.1, 5.5.5, 5.7.3, 25.6.2]{DLMF}.
+In particular, $\zeta(2j)$ is a positive rational multiple of $\pi^{2j}$.
+The first three polynomials are $1$, $X$ and $X^2+c_{a,2}\pi^2/6$.
+
+For $q\in\DD$ let $a=a(q)$ be the element of $\{1,\half\}$ congruent
+to $q$ modulo $\Z$. Define the rational function $L_q$ and rational
+number $S_q$ by
+\[
+ \frac{\Gamma(q-t)}{\Gamma(q)}
+   =L_q(t)\frac{\Gamma(a-t)}{\Gamma(a)},\qquad
+ S_q=-[t]L_q(t).
+\]
+Here $[t^j]$ denotes Taylor coefficient extraction at zero. Iteration of
+$\Gamma(z+1)=z\Gamma(z)$ gives, for $h\ge0$,
+\begin{align}
+ L_{a+h}(t)&=\prod_{j=0}^{h-1}\left(1-\frac{t}{a+j}\right),
+ & S_{a+h}&=\sum_{j=0}^{h-1}\frac1{a+j},\label{eq:right}\\
+ L_{1/2-h}(t)&=\prod_{j=0}^{h-1}\left(1+\frac{t}{1/2+j}\right)^{-1},
+ & S_{1/2-h}&=S_{1/2+h}.\label{eq:left}
+\end{align}
+Also $d_q=\Gamma(q)/\Gamma(a)\in\Q^\times$. Extracting coefficients yields
+\begin{equation}\label{eq:translation}
+ \frac{\gder{n}{q}}{d_q}
+ =\sum_{j=0}^n(-1)^j\frac{n!}{(n-j)!}[t^j]L_q(t)\,\gder{n-j}{a}.
+\end{equation}
+In particular the leading coefficients, in descending derivative order,
+are $1$ and $n S_q$. The second-order coefficients distinguish reflected
+points, since
+\begin{equation}\label{eq:reflected}
+ [t^2]\bigl(L_{1/2-h}(t)-L_{1/2+h}(t)\bigr)
+           =\sum_{j=0}^{h-1}\frac1{(1/2+j)^2}.
+\end{equation}
+Indeed the mixed terms in the two products agree, and the inverse factors
+contribute the displayed squares.
+
+\par
+The following coefficient calculation accounts for the pairing of
+orders in Theorem~\ref{thm:field}. The factor multiplying the new
+zeta value at the higher order is proportional to the logarithmic
+derivative at the chosen point. Its nonvanishing is essential for
+allowing the points to vary.
+
+\begin{lemma}\label{lem:leading}
+Let $r\ge3$ be odd and put
+\[
+ C_{a,r}=c_{a,r}(r-1)!,\qquad
+ K_r=k\bigl(s,(\zeta(j))_{3\le j<r,\ j\ {\rm odd}}\bigr).
+\]
+There exist monic $U_r,U_{r+1}\in K_r[X]$ of degrees $r,r+1$ such that
+\begin{align}
+ P_{a,r}(X)&=U_r(X)+C_{a,r}\zeta(r),\label{eq:top1}\\
+ P_{a,r+1}(X)&=U_{r+1}(X)+(r+1)X C_{a,r}\zeta(r).\label{eq:top2}
+\end{align}
+For $n=r$ or $r+1$ and $a=a(q)$, the corresponding identity at $q$ is
+\begin{equation}\label{eq:qtop}
+ \frac{(-1)^n\gder{n}{q}}{\Gamma(q)}
+ =V_{q,n}(x_a)+C_{a,r}\zeta(r)
+ \begin{cases}
+  1,& n=r,\\
+  (r+1)(x_a-S_q),& n=r+1,
+ \end{cases}
+\end{equation}
+where $V_{q,n}\in K_r[X]$. In both cases the multiplier of $\zeta(r)$ is nonzero.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:generating} the factor involving $\zeta(r)$ contributes only
+its constant and linear terms through degree $r+1$ in $t$. After its
+removal the coefficient of $t$ is $X$, or $X-S_q$ after multiplication
+by $L_q(t)$. This proves the identities, including monicity from
+$\exp(Xt)$.
+
+For integers, $0<\gamma<1$ and $S_q$ is zero or at least one.
+For nonintegral half-integers, $S_q$ is zero or at least two. Here
+\[
+ 0<\gamma+2\log2 <H_{16}-2\log2<2.
+\]
+For the last two inequalities use $H_N-\log N\searrow\gamma$,
+$H_{16}=2436559/720720$ and
+$\log2=2\sum_{j\ge0}3^{-2j-1}/(2j+1)>56/81$.
+\end{proof}
+
+\section{Linear relations and exceptional pairs}\label{sec:linear}
+
+\subsection{Relations at a single point}
+We prove the first assertion of Theorem~\ref{thm:linear}.
+Fix $a$ and abbreviate $x=x_a$ and $P_j=P_{a,j}$. Dividing by
+$\Gamma(a)$ in \eqref{eq:normalized} and absorbing signs, we may write
+any nonzero relation, after scaling, as
+\begin{equation}\label{eq:one}
+ P_n(x)+\sum_{j=1}^{n-1} b_j P_j(x)+b_0+b_*s^\epsilon=0,
+ \qquad b_j,b_*\in k,
+\end{equation}
+where $\epsilon=1$ at $1$ and $\epsilon=-1$ at $1/2$.
+The transcendence of $s$ rules out a relation supported on $1,s$.
+If there are two independent relations, elimination of their highest
+terms therefore gives two of the form \eqref{eq:one} of orders $m<n$.
+
+First suppose $x\in k$. No relation of order $n\ge2$ is possible.
+For odd $n$ this follows from \eqref{eq:top1} and \Zh. For even $n$
+regard \eqref{eq:one} as a Laurent polynomial in $s$ and the odd zeta
+values. The pure monomial $\pi^n=s^{2n}$ occurs in $P_n(x)$ with
+positive coefficient. Indeed, every contribution to this monomial
+uses only even zeta values, and the term involving $\zeta(n)$ occurs.
+Lower orders cannot contribute it. This contradicts \Zh, since replacing
+$\pi$ by its square root preserves algebraic independence.
+
+Suppose now $x\notin k$. If $n=2$, the relation of order $m=1$ gives
+$x=A+B s^\epsilon$ with $A,B\in k$. Substitution into the second relation
+leaves the nonzero term $c_{a,2}s^4/6$ uncancelled. Thus $n\ge3$.
+Let $r$ be the largest odd integer at most $n$ and put $C=C_{a,r}$.
+
+If $m<r$, the lower relation is a monic polynomial equation for $x$
+over $K_r$. In the higher relation the coefficient of $\zeta(r)$ is
+$C$ for $n=r$ and $C((r+1)x+b_r)$ for $n=r+1$. It cannot vanish, since
+$x\notin k$. Hence $\zeta(r)\in K_r(x)$ would be algebraic over $K_r$,
+contrary to \Zh.
+
+The only remaining case is $m=r$, $n=r+1$. Write the two equations as
+\[
+ A_r(x)+C\zeta(r)=0,\qquad
+ A_{r+1}(x)+((r+1)x+b_r)C\zeta(r)=0
+\]
+with $A_j\in K_r[X]$ monic of degree $j$. The polynomial
+\[
+ A_{r+1}(X)-((r+1)X+b_r)A_r(X)
+\]
+has leading term $-rX^{r+1}$ and vanishes at $x$.
+Again $x$ is algebraic over $K_r$, and the first equation contradicts
+\Zh. This proves the one-point bound.
+
+\subsection{Relations involving both points}
+We isolate a polynomial fact that keeps track of the two distinct
+normalizations of the leading coefficients.
+
+\begin{lemma}\label{lem:resultant}
+Let $E\subset\C$ contain $k$ and $s$, and let $x,y$ each be transcendental
+over $E$. Suppose that, for $i=1,2$,
+\[
+ F_i(x)+sG_i(y)=0,\qquad F_i,G_i\in E[T],
+\]
+where $F_i,G_i$ have positive degrees $p_i,q_i$ and leading coefficients
+$a_i,b_i\in k^\times$, respectively. Then $p_1=p_2$ and $q_1=q_2$.
+\end{lemma}
+\begin{proof}
+The resultant in $W$ of $F_1(T)+sG_1(W)$ and $F_2(T)+sG_2(W)$
+belongs to $E[T]$ and vanishes at $T=x$. Thus it vanishes identically.
+The two leading coefficients in $W$ are nonzero constants, so for
+every positive integer $t$ there is a common complex root $w_t$ after
+specialization at $T=t$. As $t\to\infty$, the first equation forces
+$|w_t|\to\infty$. Comparing leading terms gives
+\[
+ \frac{w_t^{q_i}}{t^{p_i}}\longrightarrow-\frac{a_i}{s b_i}
+ \qquad(i=1,2).
+\]
+Taking the $q_2$-th and $q_1$-th powers, respectively, forces
+$p_1q_2=p_2q_1$ and then
+\[
+ \left(-\frac{a_1}{s b_1}\right)^{q_2}
+ =\left(-\frac{a_2}{s b_2}\right)^{q_1}.
+\]
+Transcendence of $s$ over $k$ implies $q_1=q_2$ and then $p_1=p_2$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:linear}]
+Take $E=k(s,\zeta(3),\zeta(5),\ldots)$,
+$x=\gamma$ and $y=\gamma+2\log2$. Under \Zp, $y-x$ is transcendental
+over $E$. If one of $x,y$ is algebraic over $E$, the other is
+transcendental over the extension generated by the first.
+By monicity in \eqref{eq:generating}, no relation can then involve any
+positive-order derivative from the transcendental side. The single-point
+bound applies.
+
+If both $x,y$ are transcendental over $E$, every nonzero relation must
+involve both sequences. By \eqref{eq:normalized} its equation is
+$F(x)+sG(y)=0$, where we assign the constant terms to $F$.
+Both leading coefficients are nonzero algebraic numbers. If there are
+two independent relations, their degrees in $y$ agree by
+Lemma~\ref{lem:resultant}. A $k$-linear combination cancelling the leading
+$y$-terms gives a nonzero relation. It must still involve both sequences,
+and its smaller degree in $y$ contradicts the lemma.
+\end{proof}
+
+\subsection{Counting after translation}
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+An algebraic value in \eqref{eq:translation} gives a relation by moving
+$\gder{n}{q}/d_q$ to the coordinate $1$.
+For fixed $a$, relations from distinct orders are independent by
+their highest derivative coordinates. For the same order and distinct
+nonnegative shifts, the next coefficients $nS_q$ are distinct.
+At order one on $\HH_+$ the next coordinate is $s$, distinct from $1$.
+On the integers the restriction $n\ge2$ serves precisely this purpose.
+The one-point bounds now give the two separate counts.
+Relations from different base points have different positive-order
+coordinates, so the joint bound gives the count on the union.
+If $\gamma\in k$, the relation $\Gamma'(1)+\gamma=0$ is independent
+of every relation arising from that union.
+\end{proof}
+
+\begin{corollary}\label{cor:classification}
+Assume \Zp. In $\DD\times\Z_{\ge1}$ the exceptional pairs form either
+the empty set or a single class for the following equivalence relation.
+All first derivatives at positive integers form one class.
+For $q\in\HH$, the pairs $(q,1)$ and $(1-q,1)$ form a class.
+Every pair of order at least two forms a singleton.
+Consequently the number of exceptional pairs belongs to
+$\{0,1,2,\infty\}$ and is infinite exactly when $\gamma\in k$.
+\end{corollary}
+\begin{proof}
+The first class follows from \eqref{eq:first}.
+Equations \eqref{eq:right}--\eqref{eq:translation} give
+$\Gamma'(q)/d_q=\Gamma'(1-q)/d_{1-q}$ for $q\in\HH$.
+For distinct reflected points and $n\ge2$ the coefficients at order
+$n-2$ differ by \eqref{eq:reflected}, up to the factor $n(n-1)$.
+At $n=2$ this coordinate is $s$. Thus any two distinct classes give
+independent relations if both are exceptional, as in the preceding proof.
+\end{proof}
+
+\begin{remark}
+The separate bound for all half-integers, with first-order reflections
+identified, uses only \Zh. In particular, for every fixed $q\in\DD$,
+at most one positive derivative order is exceptional under \Zh.
+\end{remark}
+
+\section{Recovering zeta values from selected orders}\label{sec:field}
+
+\begin{proof}[Proof of Theorem~\ref{thm:field}]
+Let $F=k(\Tcal_d)$. From the initial entries we recover
+\begin{equation}\label{eq:start}
+ \gamma=-\Gamma'(1),\qquad
+ s^4=6\bigl(\Gamma''(1)-\Gamma'(1)^2\bigr),\qquad
+ 2\log2=-\Gamma'(1/2)/s-\gamma .
+\end{equation}
+Thus $s$ is algebraic over $F$ and $F(s)$ contains $\gamma$ and $\log2$.
+Proceed in increasing order through $\OO_d$. If the preceding odd zeta
+values have been recovered, $K_r\subset F(s)$ and $x_{a(q_r)}\in F(s)$.
+Since $\Gamma(q_r)\in k(s)^\times$, equation \eqref{eq:qtop} solves for
+$\zeta(r)$ in $F(s)$, whichever of the two orders was chosen.
+The reverse inclusion follows from the same formulas. This proves
+\eqref{eq:field} without an independence assumption.
+
+Adjoining $s$ does not change the transcendence degree of $F$.
+Under \Zp, the entries on the right of \eqref{eq:field} other than
+$\gamma$ contribute $d+2$ to the transcendence degree. Adjoining
+$\gamma$ contributes zero or one as stated, since $s$ is algebraic
+over $k(\pi)$. An algebraic entry in a list of $d+3$ numbers can be
+deleted without lowering the transcendence degree, which proves the
+last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:exchange}
+Assume \Zp. If $\gder{n}{q}$ is algebraic for $q\in\DD$ and $n\ge3$,
+let $r$ be the unique odd integer in $\{n-1,n\}$. Then
+\[
+ \pi,\quad \log2,\quad \gamma,\quad
+ \bigl(\zeta(j)\bigr)_{\substack{j\ge3\ {\rm odd}\\j\ne r}}
+\]
+are algebraically independent over $k$.
+If an order-two derivative on $\DD$ is algebraic, then
+$\gamma,\log2,\zeta(3),\zeta(5),\ldots$ are algebraically independent.
+\end{corollary}
+\begin{proof}
+For $n\ge3$, equation \eqref{eq:qtop} expresses $\zeta(r)$ using
+$s,\gamma,\log2$ and the lower odd zeta values. For any $d$ with
+$r\in\OO_d$, the field generated by $s,\log2,\gamma$ and the values
+indexed by $\OO_d\setminus\{r\}$ therefore contains $d+2$ algebraically
+independent elements by \Zp. It has exactly $d+2$ listed generators.
+Replacing $s$ by $\pi$ makes only an algebraic field extension in the
+reverse direction.
+
+For $n=2$, write $a=a(q)$. By \eqref{eq:translation} one has
+\[
+ \gder{2}{q}
+  =d_q\Gamma(a)
+   \left(x_a^2-2S_q x_a+2[t^2]L_q(t)+c_{a,2}s^4/6\right).
+\]
+If the left side is in $k$, this is a polynomial equation for $s$ of
+degree four or five with nonzero leading coefficient over
+$k(\gamma,\log2)$. Thus $\pi$ is algebraic over that field. The same
+count with $\pi$ replaced by $\gamma$ proves the assertion for every
+finite set of odd zeta values.
+\end{proof}
+
+\begin{remark}\label{rem:choose}
+The three initial values in \eqref{eq:family} can be replaced by
+$\Gamma'(u),\Gamma''(v),\Gamma'(w)$ with arbitrary positive integers
+$u,v$ and arbitrary $w\in\HH$. Indeed, \eqref{eq:first} and
+\eqref{eq:translation} successively recover $\gamma$, $s^4$ and,
+after adjoining $s$, $\log2$. The rest of the proof is unchanged.
+If only integers are used, omit the half-integer first derivative and
+$\log2$. The same proof then gives
+\[
+ k\bigl(\Gamma'(u),\Gamma''(v),(\gder{n_r}{q_r})_{r\in\OO_d}\bigr)
+      =k\bigl(\gamma,\pi^2,(\zeta(r))_{r\in\OO_d}\bigr)
+       \qquad (q_r\in\Z_{\ge1}).
+\]
+In particular, \Zh\ alone gives transcendence degree at least $d+1$
+for this list of $d+2$ values.
+\end{remark}
+
+\begin{example}
+Choose $(q_3,n_3)=(2,4)$ and $(q_5,n_5)=(-1/2,5)$. The five numbers
+\[
+ \Gamma'(1),\quad \Gamma''(1),\quad \Gamma'(1/2),\quad
+ \gder{4}{2},\quad\gder{5}{-1/2}
+\]
+generate, after adjoining $s$, precisely
+$k(s,\gamma,\log2,\zeta(3),\zeta(5))$.
+The multiplier of $\zeta(3)$ in the fourth entry is $8(\gamma-1)$,
+and $\zeta(5)$ enters the normalized fifth entry with multiplier
+$31\cdot4!$. Under \Zp\ at least four of these five numbers are
+algebraically independent.
+\end{example}
+
+\section{Adjoining logarithms to multiple zeta values}\label{sec:periods}
+
+We explain the period-theoretic input separately. Let $\MZ$ be the
+field generated over $k$ by $\pi$ and all convergent multiple zeta values.
+The latter are the sums
+\[
+ \sum_{0<m_1<\cdots<m_\ell} m_1^{-j_1}\cdots m_\ell^{-j_\ell}
+ \qquad (j_i\in\Z_{\ge1},\ j_\ell\ge2)
+\]
+of weight $j_1+\cdots+j_\ell$. The argument works over this entire
+field even though \Zp\ uses only single zeta values.
+
+\subsection{Precise inputs}
+The proposition below is conditional on the following three inputs.
+We use the notation $\theta=2\pi i$. A comparison $c$ is written from
+Betti to de Rham coordinates.
+
+\begin{enumerate}
+\item[(P1)] For a compatibly presented system over a number field, the
+identity component of the Zariski closure of the $2$-adic Galois image
+in Betti coordinates descends to a group $G$ over $\Q$. Every polynomial
+over $k$ vanishing at $c^{-1}$ vanishes on $G(\C)c^{-1}$
+\cite[Theorem~7.3]{Mono}. We use the class of systems and its closure
+under finite direct sums described in \cite[\S8.1]{Mono}.
+
+\item[(P2)] For each $N\ge1$ the system $V_N=M_N\oplus\Q(1)$ of
+\cite[\S\S2.2 and 3]{Odd} has such a presentation. Its comparison
+matrix and inverse generate over $k$ a field containing $\theta$ and
+all multiple zeta values of weight at most $N$. After base change to
+$\Q(i)$ the arithmetic image is Zariski dense in a connected group
+$H_N=U_N\rtimes\Gm$, and remains so over finite extensions. The quotient
+acts on $\Q(1)$ by $t$, and the vector group $U_N^{\mathrm{ab}}$ has
+only characters $t^j$ with $j\ge3$ odd
+\cite[\S4.1, (4.1) and Proposition~4.2]{Odd}.
+
+\item[(P3)] For multiplicatively independent positive algebraic
+numbers $a_1,\ldots,a_b$, the direct sum of the Kummer systems
+$H_1(\Gm,\{1,a_i\})$ with the Tate line has connected arithmetic
+closure $D_b=\Ga^b\rtimes\Gm$, with the torus acting by $t$ on each
+translation coordinate. This holds after finite extension of the
+field of definition. In the loop and positive real path bases, the
+comparison and the action on the $i$-th summand are respectively
+\begin{equation}\label{eq:kummer}
+ c_i=\begin{pmatrix}\theta&\log a_i\\0&1\end{pmatrix},
+ \qquad
+ g_i=\begin{pmatrix}t&b_i\\0&1\end{pmatrix}.
+\end{equation}
+These are the point case of \cite[\S3.1 and Lemma~3.1]{Sch}.
+The relation lattice modulo roots of unity there is zero by positivity
+and multiplicative independence. The relative homology systems can be
+formed by dualizing relative cohomology. Equivalently, for a rank-two
+system its dual is the system tensored with its inverse determinant,
+a Tate line in this case.
+\end{enumerate}
+
+\begin{proposition}\label{prop:logs}
+Assume \textup{(P1)--(P3)}. For every multiplicatively independent
+family $a_1,\ldots,a_b$ of positive algebraic numbers, the real
+logarithms $\log a_1,\ldots,\log a_b$ are algebraically independent
+over $\MZ$. In particular these inputs together with \Zh\ imply \Zp.
+\end{proposition}
+\begin{proof}
+Fix a purported relation and choose $N$ large enough to account for
+its finitely many coefficients in $\MZ$. Work over a common number
+field containing $\Q(i)$ and all the endpoints. Over $\Q_2$, let $J$
+denote the identity component of the arithmetic closure for the direct
+sum of $V_N$ and the Kummer systems. The two projections of $J$ are
+surjective, since the two target groups are connected and the full
+closure has finitely many components. Both torus projections are the
+cyclotomic character. Hence, suppressing base change to $\Q_2$, we have
+\[
+ J\ \subseteq\ H_N\times_{\Gm}D_b .
+\]
+Let $W$ be the kernel of $J\to H_N$, viewed as a subgroup of $\Ga^b$.
+It is a vector subgroup in characteristic zero, normal in $D_b$ by
+surjectivity. If $W\ne\Ga^b$, the surjection $J\to D_b/W$ factors
+through $H_N$ and respects the torus projections. Restriction to their
+kernels gives a surjection
+\[
+ U_N^{\mathrm{ab}}\longrightarrow \Ga^b/W.
+\]
+It is torus-equivariant, since conjugation on the target is independent
+of the lift of the torus element. This is impossible by the character
+lists in (P2) and (P3). Thus $W=\Ga^b$.
+
+The full translation subgroup in these Betti coordinates is defined
+over $\Q$. Its inclusion in the group of (P1) can be checked after
+base change to $\Q_2$, so the inclusion also holds over $\C$.
+Inversion, with denominators cleared by determinant powers, transfers
+(P1) to the right orbit $cG(\C)$. Right multiplication by a pure
+translation fixes the entire $V_N$ block and sends $\log a_i$ to
+$\log a_i+\theta b_i$ in \eqref{eq:kummer}. Clear the denominators
+in the coefficients of the purported relation, which are rational
+functions of the fixed block. The cleared equation is preserved for
+every $(b_1,\ldots,b_b)\in\C^b$. Since $\theta\ne0$, this forces all
+its coefficients to vanish. Taking $a_1=2$ proves the last assertion.
+\end{proof}
+
+\begin{remark}
+Only the Kummer calculation of \cite{Sch} enters this argument.
+The absence of the character $t$ in $U_N^{\mathrm{ab}}$ supplies the
+joint independence with the older periods. Separate independence
+statements for the two lists would not suffice.
+\end{remark}
+
+\section{The common term in a family of exponential integrals}\label{sec:euler}
+
+For $a>0$ put
+\[
+ J(a)=-a\int_0^\infty e^{-at}\log t\,dt=\gamma+\log a ,
+\]
+where the identity follows by substituting $u=at$ and using
+$\Gamma'(1)=-\gamma$. The common term disappears from every difference.
+
+\begin{corollary}\label{cor:integrals}
+Assume \textup{(P1)--(P3)} and take positive algebraic
+$a_0,\ldots,a_b$. Let $\rho$ be the multiplicative rank of the group
+generated by the ratios $a_i/a_0$. Then
+\[
+ \trdeg_{\MZ}\MZ(J(a_0),\ldots,J(a_b))=\rho+\delta ,
+\]
+where $\delta=0$ if $J(a_0)$ is algebraic over
+$\MZ((\log(a_i/a_0))_{1\le i\le b})$ and $\delta=1$ otherwise.
+In particular, among all positive algebraic $a$, at most one $J(a)$
+is algebraic over $\MZ$.
+\end{corollary}
+\begin{proof}
+The displayed field is obtained by adjoining the logarithms of the
+ratios and $J(a_0)$. The logarithms span a $\Q$-vector space of
+dimension $\rho$, and any basis selected from them is algebraically
+independent over $\MZ$ by Proposition~\ref{prop:logs}. Two distinct
+parameters have a ratio of rank one, so their difference of integral
+values cannot be algebraic over $\MZ$.
+\end{proof}
+
+For $a_0=1$ and $a_1,\ldots,a_b$ distinct primes the lower bound is
+$b$, even if $\gamma$ is assumed algebraic. The same lower bound holds
+over $k(\pi,\zeta(3),\zeta(5),\ldots)$, with the same proof.
+Thus the estimate permits $J(1)=\gamma$ to be the exception.
+
+\subsection*{The extra period statement that would be needed}
+Fres\'an and Jossen \cite[12.8.5, 12.8.7 and 12.8.8]{FJ} construct
+an exponential motive for $\gamma$. The corresponding two rows and
+columns of their integral table, and the group in a suitable basis, are
+\[
+ B_\gamma=\begin{pmatrix}1&\gamma\\0&\theta\end{pmatrix},
+ \qquad
+ G_\gamma=\left\{\begin{pmatrix}1&b\\0&a\end{pmatrix}:a\ne0\right\}.
+\]
+Their Corollary~12.8.12 deduces transcendence of $\gamma$ over the
+field of usual periods from the exponential period conjecture.
+The construction uses an exponential twist $e^{-xy}$. The Kummer
+fibres appearing in the proof of their Proposition~12.8.7 have marked
+points $(1,z),(z,1)$ on $xy=z$ for $z\ne0,1$. These marks coalesce at
+$z=1$. The construction does not furnish a presentation of
+$B_\gamma$ in the sense of (P1).
+
+Write $I=\{F\in k[X,Y]:F(\gamma,\theta)=0\}$. Algebraic independence
+of $\gamma$ and $\pi$ is equivalent to stability under a single translation
+in the following sense.
+\begin{equation}\label{eq:stab}
+ F\in I\quad\Longrightarrow\quad F(\gamma+\theta,\theta)=0 .
+\end{equation}
+Indeed, \eqref{eq:stab} puts $F(X+Y,Y)$ in $I$. Iterating, $F(X,\theta)$
+has the infinitely many roots $\gamma+j\theta$, $j\ge0$, and hence
+is identically zero. Since $\theta$ is transcendental, $F=0$.
+The converse follows from $I=0$. Restricting the test to $F=u+vX$
+with $u,v\in\Q$ gives exactly irrationality of $\gamma$.
+The group computation alone supplies neither translation statement.
+
+\subsection*{A limit of ordinary logarithmic periods}
+For $N\ge1$, differentiation of the beta integral, or differentiation
+of $N^z\Gamma(z)\Gamma(N)/\Gamma(z+N)$ at $z=1$, gives
+\begin{equation}\label{eq:beta}
+ -\int_0^N (1-t/N)^{N-1}\log t\,dt=H_N-\log N\longrightarrow\gamma .
+\end{equation}
+For $N>1$ the approximants are transcendental by the
+Hermite--Lindemann theorem. To quantify the limitation of this
+approximation, we next allow any number of Euler--Maclaurin corrections.
+
+\appendix
+\section{Denominators and errors of corrected harmonic sums}\label{sec:den}
+
+For integers $N\ge1$ and $m\ge0$ define
+\begin{align}
+ R_{N,m}&=H_N-\frac1{2N}+\sum_{j=1}^m\frac{B_{2j}}{2jN^{2j}},
+ & E_{N,m}&=\gamma+\log N-R_{N,m},\label{eq:R}\\
+ L&=\max\{N,2m+1\},&
+ \vartheta(x)&=\sum_{p\le x}\log p,\notag
+\end{align}
+where $B_j$ are the Bernoulli numbers with $B_2=1/6$ and $p$ always
+denotes a prime. For $R\in\Q$, let $\den R$ denote its reduced positive
+denominator and let $D_N(R)$ denote the largest divisor of $\den R$
+coprime to $N$. Write $D^*_{N,m}=D_N(R_{N,m})$.
+For harmonic numbers alone, the divisibility of the reduced denominator
+is governed by smaller harmonic sums modulo $p$, as in
+\cite[Theorem~2 and its proof]{Shiu}. The corrections contribute a
+second harmonic sum, with the same sign. The sign matters, because the
+proof below counts primes lost to cancellation by bounding numerators of
+strictly positive rational numbers.
+
+The scale $L$ accounts for two sources of primes. The sum $H_N$ can
+have a denominator prime as large as $N$, while the last Bernoulli
+correction can introduce a prime as large as $2m+1$. We exclude the
+prime factors of $N$ in the asymptotic formula because powers of $N$
+already appear in each correction.
+
+\begin{theorem}\label{thm:den}
+Uniformly in $N,m$ as $L\to\infty$,
+\begin{equation}\label{eq:coprime}
+ \log D^*_{N,m}=\vartheta(L)+O(L^{2/3}).
+\end{equation}
+In particular $\log\den R_{N,m}\ge(1-o(1))L$.
+For all $N,m$ one has
+\begin{equation}\label{eq:lower}
+ |E_{N,m}|\ge\frac{2}{5N}\exp(-2\pi(N+1)).
+\end{equation}
+Moreover
+\begin{equation}\label{eq:sharp}
+ \limsup_{L\to\infty}
+ \frac{-\log |E_{N,m}|}{\log D^*_{N,m}}=1+\log(2\pi).
+\end{equation}
+Along a sequence with $L\to\infty$, the quotient converges to this
+constant if and only if $2m/N\to1$.
+\end{theorem}
+
+The sharp constant in \eqref{eq:sharp} refers only to $D^*_{N,m}$.
+Primes dividing $N$ can contribute additional powers to the full
+denominator.
+
+\subsection{A congruence and the primes lost to cancellation}
+For an odd prime $p$ and a positive even integer $j$ we use
+\begin{equation}\label{eq:bern}
+ v_p(B_j/j)\ \begin{cases}
+ \ge0,&(p-1)\nmid j,\\
+ =-1-v_p(j),&(p-1)\mid j .
+ \end{cases}
+\end{equation}
+In the first case apply the Kummer congruence to $j$ and its positive
+even residue modulo $p-1$, which is at most $p-3$. In the second case
+use von Staudt--Clausen, which also gives the second formula at $p=2$.
+See \cite[24.10.1 and 24.10.3]{DLMF}. We use $v_p(p)=1$.
+
+\begin{lemma}\label{lem:local}
+If $p$ is odd, $p\nmid N$ and $p(p-1)>L$, then $pR_{N,m}$ is
+$p$-integral and
+\begin{equation}\label{eq:mod}
+ pR_{N,m}\equiv H_{\lfloor N/p\rfloor}
+                   +H_{\lfloor 2m/(p-1)\rfloor}\pmod p.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $N<p^2$, precisely the multiples of $p$ in the harmonic sum
+contribute to $pH_N$ modulo $p$. The term $-p/(2N)$ vanishes.
+By \eqref{eq:bern}, a correction with even index $j$ contributes only
+if $j=\ell(p-1)$, where $1\le\ell<p$. In this case $pB_j\equiv-1$,
+$N^j\equiv1$ and $j\equiv-\ell\pmod p$. Thus its contribution is
+$1/\ell$. The two floor indices in \eqref{eq:mod} are less than $p$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:coprime}]
+No prime $p>L$ with $p\nmid N$ divides the denominator for $L\ge2$.
+More generally, for $p\nmid N$ each prime power $p^e$ in
+$D^*_{N,m}$ satisfies $p^e\le2L$. Indeed the contribution from $H_N$
+has $p^e\le N$, and $1/(2N)$ contributes at most $2$.
+For a correction with $j=\ell(p-1)\le 2m$, the relevant power is at most
+$p^{1+v_p(\ell)}\le p\ell\le2j$. A sum of rationals cannot have a larger
+denominator exponent than the maximum of the individual exponents.
+
+Set $X=L^{2/3}$. By the elementary Chebyshev estimates for primes,
+the contribution of $p\le X$ to $\log D^*_{N,m}$ is
+$O((X/\log X)\log(2L))=O(X)$, as is $\vartheta(X)$.
+For $L$ sufficiently large every prime in $(X,L]$ satisfies
+$p(p-1)>L$. Omitting $p\mid N$ costs at most $\log N$.
+For the remaining primes the denominator exponent is either zero
+or one by Lemma~\ref{lem:local}. Write
+\[
+ u=\lfloor N/p\rfloor,\qquad v=\lfloor 2m/(p-1)\rfloor.
+\]
+Both indices are $O(L/X)$ and at least one is positive when $p\le L$.
+As $p$ increases, each index is nonincreasing, so there are only
+$O(L/X)$ distinct pairs $(u,v)$.
+
+For each pair write $H_u+H_v=A/B$ in lowest terms.
+The integer $A$ is positive and $\log A=O(L/X)$.
+Indeed $B$ divides $\lcm(1,\ldots,\max(u,v))$, whose logarithm is
+$O(\max(u,v))$ by Chebyshev's bound for prime powers, and the sum
+is at most $2(1+\log\max(u,v))$. By \eqref{eq:mod} all lost primes for
+this pair divide $A$, so the sum of their logarithms is at most
+$\log A$. The total loss is $O((L/X)^2)=O(L^{2/3})$.
+This proves \eqref{eq:coprime}. The prime number theorem gives the
+assertion on the full denominator.
+\end{proof}
+
+\subsection{Remainder and sharp comparison}
+Binet's integral for the logarithmic derivative $\psi=\Gamma'/\Gamma$
+gives, since $\psi(N)=H_N-1/N-\gamma$,
+\[
+ E_{N,0}=2\int_0^\infty\frac{t\,dt}{(N^2+t^2)(e^{2\pi t}-1)}.
+\]
+Expanding $(N^2+t^2)^{-1}$ by a finite geometric identity yields
+\begin{equation}\label{eq:binet}
+ E_{N,m}=2(-1)^m\int_0^\infty
+  \frac{t(t/N)^{2m}}{(N^2+t^2)(e^{2\pi t}-1)}\,dt .
+\end{equation}
+Indeed the integrated terms are $B_{2j}/(2jN^{2j})$ by the Mellin
+integral for $\zeta$ and Euler's even-value formula
+\cite[5.9.15, 25.5.1 and 25.6.2]{DLMF}. Restricting the last integral
+to $N\le t\le N+1$ proves \eqref{eq:lower}, since $(t/N)^{2m}\ge1$
+and $N^2+t^2\le5N^2$ there.
+
+\begin{lemma}\label{lem:error}
+Let $j=2m+2$, $\lambda=2\pi N$ and
+$A=2\Gamma(j)\zeta(j)/\lambda^j$. Then
+\begin{equation}\label{eq:sandwich}
+ \frac{A}{1+j(j+1)/\lambda^2}\le |E_{N,m}|\le A.
+\end{equation}
+In particular, uniformly for $m\ge0$ and $N\ge1$,
+\begin{equation}\label{eq:rate}
+ -\log|E_{N,m}|=j\bigl(1+\log(\lambda/j)\bigr)+O(\log(2L)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Substitution $u=t/N$ in \eqref{eq:binet} writes $|E_{N,m}|/A$ as
+the expectation of $(1+u^2)^{-1}$ under the probability density
+$2u^{j-1}/(A(e^{\lambda u}-1))$ on $(0,\infty)$. Its second moment is
+\[
+ \frac{j(j+1)}{\lambda^2}\frac{\zeta(j+2)}{\zeta(j)}
+ \le\frac{j(j+1)}{\lambda^2}.
+\]
+Jensen's inequality for $x\mapsto(1+x)^{-1}$ gives the lower bound.
+The integrand in the expectation is at most one. Taking logarithms
+and using Stirling's formula proves \eqref{eq:rate}, since $2\le j\le L+1$
+and $1<\zeta(j)\le\zeta(2)$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:sharp} and the equality criterion]
+Write $u=j/L$ and $v=N/L$. Then $0<u\le1+1/L$ and $0<v\le1$.
+By \eqref{eq:rate},
+\[
+ \frac{-\log |E_{N,m}|}{L}
+   =f(u)+u\log v+O\left(\frac{\log(2L)}L\right),
+ \qquad f(u)=u\bigl(1+\log(2\pi/u)\bigr).
+\]
+The function $f$ extends continuously to $f(0)=0$ and is strictly
+increasing on $[0,2]$. The second term is nonpositive. Hence the
+limit superior is at most $f(1)$, with convergence to $f(1)$ precisely
+when $u\to1$ and $v\to1$. By the definition of $L$ this is equivalent
+to $2m/N\to1$, as realized by $m=\lfloor N/2\rfloor$.
+Finally $\log D^*_{N,m}/L\to1$ by \eqref{eq:coprime} and the prime number
+theorem. This proves the assertion.
+\end{proof}
+
+\subsection{Positive weighted sums and a height obstruction}
+
+\begin{corollary}\label{cor:weighted}
+Fix positive rational weights $w_1,\ldots,w_b$ with $\sum_iw_i=1$.
+For integers $N_i\ge1$, $m_i\ge0$ put
+\[
+ R=\sum_i w_iR_{N_i,m_i},\quad E=\sum_i w_iE_{N_i,m_i},\quad
+ P=\prod_iN_i,\quad L=\max_i\max(N_i,2m_i+1).
+\]
+Then $\log D_P(R)=\vartheta(L)+O_{\boldsymbol w}(L^{2/3})$.
+If all $m_i$ have the same parity, then
+\[
+ |E|\ge\frac{2e^{-2\pi(L+1)}}{5L},\qquad
+ \limsup_{L\to\infty}\frac{-\log|E|}{\log D_P(R)}
+ \le1+\log(2\pi).
+\]
+The last bound is attained by taking identical summands with $2m_i/N_i\to1$.
+\end{corollary}
+\begin{proof}
+For $p>L^{2/3}$, $p\le L$ and $p\nmid P$, sum \eqref{eq:mod} with
+the fixed weights, taking $L$ large enough to avoid their denominators.
+The resulting rational sum of harmonic numbers is positive because at
+least one index is positive. The tuple of all floor indices is coordinatewise
+nonincreasing in $p$, so it takes $O_b(L^{1/3})$ values. Each corresponding
+numerator has logarithm $O_{\boldsymbol w}(L^{1/3})$ by the same common
+denominator argument. Primes dividing $P$ cost at most $b\log L$.
+The fixed denominators of the weights add at most a constant to the
+small-prime upper bound. This proves the assertion about $D_P(R)$.
+
+By \eqref{eq:binet} equal parity makes all errors have the same sign.
+The first error estimate follows by averaging \eqref{eq:lower}.
+For the limit superior choose an index attaining $L$ and use
+$|E|\ge(\min_i w_i)|E_{N_i,m_i}|$ for that index.
+Apply \eqref{eq:rate} and the preceding optimization.
+\end{proof}
+
+For a rational number $a/b$ in lowest terms put
+$h(a/b)=\log\max(|a|,|b|)$. For either the single approximation
+\eqref{eq:R} or the equal-parity averages, the estimates give
+\begin{equation}\label{eq:height}
+ -\log|E|\le \bigl(1+\log(2\pi)+o(1)\bigr)h(R)
+ \qquad(L\to\infty).
+\end{equation}
+Consequently, a construction that counts $R$ as a rational coordinate
+of height $O(T^\alpha)$ for fixed $\alpha<1$ and uses $|E|$ directly as
+its perturbation cannot have $|E|=o(e^{-CT})$ even for one fixed $C>0$.
+For bounded $L$ this follows from the finite set of nonzero errors.
+These height and perturbation scales occur in \cite[(5.4) and condition
+(2) preceding Proposition~7.1]{Mono}. The implication concerns only
+this choice of coordinate and perturbation. In particular, it gives
+no lower bound for errors after cancellations between opposite signs.
+
+\section*{Use of generative AI}
+OpenAI's ChatGPT was used extensively in developing the mathematical
+arguments, including the elimination and denominator estimates, in
+searching the literature, in drafting the manuscript, and in writing
+and running computational checks. The finite checks are supplementary.
+The proofs above do not rely on their output.
+
+\begin{thebibliography}{99}
+
+\bibitem{DLMF}
+F.~W.~J. Olver et al., eds.,
+\href{https://dlmf.nist.gov/}{\emph{NIST Digital Library of Mathematical Functions}},
+National Institute of Standards and Technology, Chapters 5, 24 and 25.
+
+\bibitem{FR}
+S.~Fischler and T.~Rivoal,
+\href{https://doi.org/10.1016/j.jnt.2024.02.016}{Relations between values of arithmetic
+Gevrey series, and applications to values of the Gamma function},
+\emph{J. Number Theory} \textbf{261} (2024), 36--54.
+Numbering follows \arxivref{2301.13518v1}.
+
+\bibitem{FJ}
+J.~Fres\'an and P.~Jossen,
+\href{https://javier.fresan.perso.math.cnrs.fr/expmot.pdf}{\emph{Exponential motives}},
+manuscript, Chapter~12, Section~12.8.
+
+\bibitem{Odd}
+OpenAI, \oairef{Algebraic-independence-of-odd-zeta-values}{Algebraic independence of odd zeta values},
+preprint, December 9, 2026.
+
+\bibitem{Mono}
+OpenAI, \oairef{Monodromy-and-algebraic-relations-among-periods}{Monodromy and algebraic relations among periods},
+preprint, December 9, 2026.
+
+\bibitem{Sch}
+OpenAI, \oairef{Schanuels-conjecture}{Schanuel's conjecture},
+preprint, December 9, 2026. These three preprints are listed in
+\href{https://github.com/openai/math/blob/main/history.md}{the December 12 release of the OpenAI mathematics collection}.
+
+\bibitem{P1}
+M.~R. Powers, Transcendence results for $\Gamma^{(n)}(1)$ and related
+sequences of generalized constants, \arxivref{2511.01849v7}, 2026.
+
+\bibitem{P2}
+M.~R. Powers, \textquotedblleft Infinitely often\textquotedblright\
+transcendence of gamma-function derivatives, \arxivref{2601.18474v4}, 2026.
+
+\bibitem{P3}
+M.~R. Powers, Lower bounds for densities of transcendental gamma-function
+derivatives, \arxivref{2602.07985v3}, 2026.
+
+\bibitem{Shiu}
+P.~Shiu, The denominators of harmonic numbers, \arxivref{1607.02863v2},
+2024.
+
+\end{thebibliography}
+\end{document}
